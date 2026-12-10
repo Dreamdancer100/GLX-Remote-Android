@@ -76,6 +76,79 @@ GLX Remote Android is free of charge and without ads, in German and English. The
 
 ---
 
+<!-- glx-inhalt:start -->
+## 🔍 What's inside
+
+### 🔗 Who controls, who receives
+
+Control always comes from **GLX Remote Windows**. All other programs in the group are receivers: they show a GLX ID and a password, ask before every connection and can then be viewed and operated.
+
+```mermaid
+flowchart LR
+    W["🖥️ GLX Remote Windows<br/>(helper)"]
+    W -- controls --> W2["🖥️ GLX Remote Windows<br/>on another PC"]
+    W -- controls --> C["💻 GLX Remote Client<br/>(installed)"]
+    W -- controls --> Q["⚡ GLX Remote Quick<br/>(no installation)"]
+    W -- controls --> A["📱 GLX Remote Android<br/>(phone, tablet)"]
+    W -- controls --> T["📺 GLX Remote TV<br/>(Android TV, Google TV, Fire TV)"]
+    G(["🌐 GLX server<br/>GLX Remote relay"]) -. relays over the internet .- W
+```
+
+| Program | Device | Role |
+|---|---|---|
+| **GLX Remote Windows** | Windows 10 and 11 | **Controls** other devices and can also receive help |
+| **GLX Remote Client** | Windows | **Receives**, installed once, waits in the notification area |
+| **GLX Remote Quick** | Windows, a single EXE | **Receives**, no installation, new password for every session |
+| **GLX Remote Android** | Android phones and tablets from Android 6 | **Receives**, picture and chat, control via accessibility service |
+| **GLX Remote Android TV** (app "GLX Remote TV") | Android TV, Google TV, Fire TV from Android 6 | **Receives**, with a remote control in the helper's session window |
+| GLX server (GLX Remote relay) | Server | Brokers connections over the internet and only passes on the end-to-end encrypted data |
+
+- On the same network devices connect **directly**, over the internet through the **GLX server**.
+- GLX Remote Windows and GLX Remote Client can also be linked to a **GLX Cloud**. Cloud administrators then control the PC right in the web browser (for example in GLX Browser, Chrome, Edge or Firefox).
+- The installed version and Quick share the same GLX ID on a PC. When the installed version starts, it closes a running Quick. When Quick starts while the installed version is running, it brings that window to the front and closes itself.
+
+### 📱 The app
+
+| Area | Content |
+|---|---|
+| **Get help** | Your GLX ID and password in large type, buttons "New password" and "Copy ID", switch "Allow remote access", display "Connected to GLX server" or "home network only" |
+| **Allow control** | Leads straight to the accessibility settings, turn on "GLX Remote Steuerung" there. Then shows "Control is turned on". |
+| **Allow notifications** | from Android 13, so requests arrive in the background too |
+| **Start with the device** | GLX Remote is reachable again after switching on |
+| **Running session** | "Connected to …", Disconnect button, chat with the last 20 messages and an input field "Message to the helper" |
+
+- Messages from the helper also appear **at the top right above any app**.
+- Works in portrait and landscape, nothing gets cut off or stretched when rotating.
+- Takes over the **design** the helper set in GLX Remote Windows (12 designs: GLX Neon, Dark, Light, Black, Ocean, Forest, Sunset, Ruby, Sand, Lavender, Silbermuschel, High contrast).
+- German or English, depending on the device language.
+
+### 🖱️ What the helper can do from the PC
+
+- **See the screen:** Android screen capture, picture quality Fast, Balanced or High, 5, 10, 15, 20 or 30 frames per second (default 10). When the phone rotates, the picture rotates too.
+- **Operate with the mouse:** left click = tap, hold = long press, drag = swipe, right click = context menu, mouse back button = back, mouse wheel = scroll, Shift + mouse wheel = scroll sideways.
+- **Bar in the session window:** Back, Home, Apps (recent), Keys, Text, Display, Snip, Chat, Options, Reload, Full screen, Disconnect.
+- **14 device keys:** notifications, quick settings, power menu, screenshot on the device, volume up, volume down, mute on/off, play/pause, next track, previous track, stop, recent apps, back, home.
+- **Send text:** text from the PC is written into the currently selected input field, for example the search. Typing on the PC keyboard works too, including umlauts.
+- The helper sees whether control is turned on on the phone.
+
+| Android version | What works |
+|---|---|
+| Android 7 and newer | Picture, chat and full control with gestures |
+| Android 6 | Picture and chat, scrolling; Android only allows gestures from version 7 |
+
+### 🔐 Connection and security
+
+- **GLX ID** with 9 digits, stays the same on the device. **Password** with 6 characters without look-alikes, "New password" at any time.
+- Every connection needs GLX ID, password and your **confirmation** (declined after 60 seconds without an answer). Then Android itself asks once more for screen sharing ("Start now").
+- After **5 wrong passwords** further attempts are blocked for **5 minutes**.
+- Same protocol as GLX Remote for Windows: **end-to-end encryption** with ECDH P-256 and AES-GCM, password proof via HMAC-SHA256. Directly on the home network, over the internet through the GLX server (TLS, the app brings the certificate itself for Android 6 and 7).
+- Control runs through the **accessibility service "GLX Remote Steuerung"**, only during a session you allowed. No developer or debugging mode needed, GLX Remote does not read any content.
+- Switch **"Allow remote access"**: off = nobody can connect.
+- **Back** on the start page asks: **Close** completely or stay reachable **In background**.
+<!-- glx-inhalt:end -->
+
+---
+
 ## 🧩 Requirements
 
 - Android 6 or newer (mouse control from Android 7)
